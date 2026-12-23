@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Dust Cup</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+25&display=swap" />
+    <style>
+      #pos {
+        font-size: 76px;
+        line-height: 0.8;
+      }
+      #pos small {
+        font-size: 34px;
+      }
+      #lap {
+        font-size: 28px;
+        margin-top: 8px;
+      }
+      #minimap {
+        position: absolute;
+        left: 14px;
+        bottom: 14px;
+        width: 150px;
+        height: 150px;
+      }
+      #minimap path {
+        fill: none;
+        stroke: var(--ink);
+        stroke-width: 5;
+        stroke-linejoin: round;
+      }
+      #minimap circle {
+        fill: var(--background);
+      }
+      #minimap .driver {
+        fill: var(--accent);
+        stroke: var(--ink);
+        stroke-width: 1.5;
+      }
+      #turbo {
+        position: absolute;
+        left: 50%;
+        bottom: 20px;
+        width: 220px;
+        margin-left: -110px;
+        height: 18px;
+        background: var(--background);
+        padding: 3px;
+      }
+      #turbo i {
+        display: block;
+        height: 12px;
+        background: var(--accent);
+      }
+      #turbo.on i {
+        background: #ffe27a;
+      }
+      #shout {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 24%;
+        text-align: center;
+        font-size: 72px;
+        line-height: 0.9;
+      }
+      @media (max-width: 640px) {
+        #minimap {
+          top: 96px;
+          bottom: auto;
+          width: 104px;
+          height: 104px;
+        }
+        #turbo {
+          bottom: 190px;
+        }
+      }
+    </style>
+    <script type="importmap">
+      { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }
+    </script>
+  </head>
+  <body>
+    <canvas id="c" aria-label="Canyon rally"></canvas>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+node_modules/
+.ideas.json
+.venv/
+.DS_Store
+Thumbs.db
+/game-pixel-art/my-game/
+/game-pixel-art/airport.png
+/game-pixel-art/final-call.html
+/game-pixel-art/package-lock.json

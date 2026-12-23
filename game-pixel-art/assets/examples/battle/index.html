@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Broken Pass</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Jacquard+12&family=Jersey+10&display=swap"
+    />
+    <style>
+      #statusPanel {
+        font-size: 30px;
+        line-height: 1.05;
+      }
+      #statusPanel b {
+        font-weight: 400;
+        color: var(--rival);
+      }
+      #gate {
+        width: 230px;
+        height: 16px;
+        background: var(--background);
+        padding: 3px;
+        margin-top: 8px;
+      }
+      #gate i {
+        display: block;
+        height: 10px;
+        background: var(--rival);
+      }
+      #deck {
+        position: absolute;
+        left: 50%;
+        bottom: 14px;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 6px;
+      }
+      #deck button {
+        position: relative;
+        width: 92px;
+        height: 74px;
+        background: color-mix(in srgb, var(--background) 82%, transparent);
+        color: var(--ink);
+        font-size: 22px;
+        line-height: 1;
+        padding: 7px 6px 14px;
+        text-align: left;
+      }
+      #deck button b {
+        display: block;
+        font-weight: 400;
+        font-size: 36px;
+        line-height: 0.9;
+        color: var(--accent);
+      }
+      #deck button.sel {
+        background: var(--accent);
+        color: var(--onAccent);
+      }
+      #deck button.sel b {
+        color: var(--onAccent);
+      }
+      #deck button.no {
+        opacity: 0.35;
+      }
+      #deck button u {
+        position: absolute;
+        left: 6px;
+        right: 6px;
+        bottom: 6px;
+        height: 5px;
+        background: #0006;
+      }
+      #deck button u i {
+        display: block;
+        height: 5px;
+        background: currentColor;
+      }
+      #slowMode {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 20%;
+        text-align: center;
+        font-size: 30px;
+      }
+      @media (max-width: 640px) {
+        #statusPanel {
+          width: calc(100% - 116px);
+        }
+        #deck {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          width: calc(100% - 28px);
+        }
+        #deck button {
+          width: 100%;
+          height: 52px;
+          font-size: 20px;
+        }
+        #deck button b {
+          display: inline;
+          font-size: 28px;
+          margin-right: 6px;
+        }
+        .touch {
+          bottom: 160px;
+        }
+      }
+    </style>
+    <script type="importmap">
+      { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }
+    </script>
+  </head>
+  <body>
+    <canvas id="c" aria-label="Squad battle in the snow"></canvas>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>

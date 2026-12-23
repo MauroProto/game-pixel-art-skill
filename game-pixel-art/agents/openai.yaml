@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Pixel Art"
+  short_description: "Build and test 3D pixel art browser games"
+  default_prompt: "Use $game-pixel-art to design an original browser game, build a playable prototype and test it."

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Final Call</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap" />
+    <script type="importmap">
+      { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }
+    </script>
+    <style>
+      #scoreboard {
+        background: var(--background);
+        display: inline-block;
+        padding: 8px 14px 10px;
+        font-size: 30px;
+        line-height: 1.05;
+      }
+      #scoreboard b {
+        color: var(--accent);
+        font-weight: 400;
+      }
+      #notice {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 16%;
+        text-align: center;
+        font-size: 54px;
+      }
+      @media (max-width: 640px) {
+        #scoreboard {
+          font-size: 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="c" aria-label="Game"></canvas>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
