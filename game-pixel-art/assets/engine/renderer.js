@@ -555,7 +555,8 @@ export function createEngine(o = {}) {
     li = { minFilter: T.LinearFilter, magFilter: T.LinearFilter };
   const shRT = (n) => new T.WebGLRenderTarget(n, n, { ...near, depthTexture: depT(n, n) }),
     Q = { low: 2, medium: 1 }[O.quality] || 0,
-    sunRT = shRT(Q > 1 ? Math.min(1024, O.shadowSize) : O.shadowSize);
+    sunSize = Q > 1 ? Math.min(1024, O.shadowSize) : O.shadowSize,
+    sunRT = shRT(sunSize);
   let beamRT = null;
   let RT = {},
     W = 2,
@@ -624,6 +625,9 @@ export function createEngine(o = {}) {
     ren.setSize(w, h, false);
     cv.style.width = cw + 'px';
     cv.style.height = ch + 'px';
+    /* The key shadow is the costliest pass without a GPU, so quality levels shrink it too. */
+    const n = Math.round(sunSize / (cost + 1));
+    sunRT.setSize(n, n);
     for (const k in RT) RT[k].dispose();
     const hf = { type: T.HalfFloatType, depthBuffer: false };
     RT = {
@@ -1034,7 +1038,7 @@ export function createEngine(o = {}) {
     sunCam.lookAt(0, 0, 0);
     sunCam.updateMatrixWorld();
     const e = sunCam.matrixWorld.elements,
-      tx = (2 * O.shadowArea) / O.shadowSize,
+      tx = (2 * O.shadowArea) / sunRT.width,
       r = V3(e[0], e[1], e[2]),
       v = V3(e[4], e[5], e[6]),
       ra = Math.round(focus.dot(r) / tx) * tx,
@@ -1257,6 +1261,8 @@ export function createEngine(o = {}) {
     slow = 0,
     fast = 0,
     nf = 0,
+    elapsed = 0,
+    gap = 0,
     raf = 0,
     alive = true,
     waitTime = 3;
@@ -1270,18 +1276,20 @@ export function createEngine(o = {}) {
   };
   /* Adaptive quality uses increasing delays to prevent oscillation. */
   function adapt(ms) {
-    if (ms > 27 && ms < 200) slow++;
-    else if (ms < 18.5) fast++;
-    if (++nf < 120) return;
+    if (ms > (gap ? gap * 1.6 : 27)) slow++;
+    else if (!gap && ms < 18.5) fast++;
+    elapsed += ms;
+    /* Computers without a GPU may draw a few frames per second, so review by time as well as by count. */
+    if (++nf < 4 || (nf < 120 && elapsed < 3000)) return;
     if (!document.hidden && O.quality === 'auto') {
-      if (slow > 70) {
+      if (slow > nf * 0.58) {
         waitTime = Math.min(40, waitTime * 2);
         if (X.uSteps.value > 10) X.uSteps.value = 10;
         else if (cost < 2) {
           cost++;
           resize();
         }
-      } else if (fast > 112 && (cost > 0 || X.uSteps.value < 18) && --waitTime <= 0) {
+      } else if (fast > nf * 0.93 && (cost > 0 || X.uSteps.value < 18) && --waitTime <= 0) {
         waitTime = 6;
         if (cost > 0) {
           cost--;
@@ -1289,7 +1297,7 @@ export function createEngine(o = {}) {
         } else X.uSteps.value = 18;
       }
     }
-    slow = fast = nf = 0;
+    slow = fast = nf = elapsed = 0;
   }
   function run(update) {
     /* Advance manually with tick(dt, n, draw). */
@@ -1305,6 +1313,10 @@ export function createEngine(o = {}) {
     raf = requestAnimationFrame(function f(n) {
       if (!alive) return;
       const ms = n - last;
+      if (ms < gap - 4) {
+        raf = requestAnimationFrame(f);
+        return;
+      }
       last = n;
       if (!paused) {
         adapt(ms);
@@ -1406,6 +1418,10 @@ export function createEngine(o = {}) {
     },
     pause: (v) => {
       paused = v;
+    },
+    /* Draw at about 30 fps when nobody is playing. */
+    idle: (v) => {
+      gap = v ? 1000 / 30 : 0;
     },
     stats: () => ({
       lights: U.uNL.value,

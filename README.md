@@ -81,6 +81,8 @@ python scripts/bundle.py assets/examples/airport/index.html final-call.html
 python scripts/test.py final-call.html --offline
 ```
 
+Tests and captures use the GPU when there is one and run one at a time, so parallel commands wait their turn. Without a GPU they use at most half of the processor threads and take longer. Stop the preview server with Ctrl+C when you finish.
+
 Open `final-call.html` directly in a browser. For your own game, add the [test hooks](game-pixel-art/references/testing.md) before running the same checks. Use `--light` on the bundle command to keep readable JavaScript and load dependencies online.
 
 ## One scene, twelve lighting presets

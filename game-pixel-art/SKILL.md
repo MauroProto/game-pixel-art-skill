@@ -13,6 +13,16 @@ Read [Ideas](references/ideas.md) before browsing pictures or sample games. For 
 
 Run the commands below from this skill directory, using a new project path in the user's workspace. For an existing game, preserve its structure and apply the relevant techniques in place. For a still scene, skip the game loop and bot requirements.
 
+## Protect the computer
+
+Every test or capture opens a browser that renders 3D.
+
+- Use `scripts/test.py` and `scripts/capture.py` for browser work. Avoid separate Puppeteer, Playwright or browser sessions for the same checks.
+- Run one command at a time and wait for it to finish, including when several agents share the work. The scripts queue parallel runs, so starting more only adds waiting.
+- Put several frames in one `capture.py` call instead of opening a browser for each.
+- If a run reaches its time limit, look for an endless loop before trying again.
+- Keep at most one preview server and one preview tab. Close both before finishing.
+
 ## Prove the rules
 
 1. Run `python scripts/new.py my-game` for a plain floor, movable box and even lighting.

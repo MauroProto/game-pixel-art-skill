@@ -53,4 +53,6 @@ Use many small `bit` particles for smoke or dust, with `glow: 0`, `s` around .08
 
 Use `E.scatter` for static repetition, `tiles` and `cull: true` for large terrain. Shadow passes add draw cost. Aim below 700,000 triangles per frame with several shadow lights. A `rock` at subdivision 2 uses 320 triangles, compared with 80 at 1.
 
+Without a GPU, detailed scenes like the examples run at only 5 to 7 frames per second on a fast processor, while the plain template reaches about 50. If the brief includes those players, keep `quality: 'auto'`, since `'low'` turns off further reductions. Use far fewer triangles and shadow lights, and check the scene with `capture.py --software --live 10`.
+
 Verify one clear focal point, a visible player shadow, readable surfaces, a reflection or highlight and unobtrusive background life. Protect faces and hazards from blown highlights.

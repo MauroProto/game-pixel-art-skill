@@ -3,7 +3,7 @@ import argparse
 import asyncio
 import io
 from PIL import Image
-from _browser import GamePage, GameError
+from _browser import GamePage, GameError, add_options
 
 
 async def main():
@@ -15,10 +15,12 @@ async def main():
     parser.add_argument("--touch", action="store_true")
     parser.add_argument("--live", type=float, default=0, metavar="SECONDS")
     parser.add_argument("--zoom", help="x,y,width,height at 2x magnification")
+    add_options(parser)
     args = parser.parse_intermixed_args()
     size = tuple(map(int, args.size.split("x")))
     frames = []
-    async with GamePage(args.html, size, args.touch, bool(args.live)) as page:
+    async with GamePage(args.html, size, args.touch, bool(args.live),
+                        software=args.software, timeout=args.timeout + args.live) as page:
         if not page.ready:
             raise GameError("Game failed to start. " + " ".join(page.errors))
         if args.live:

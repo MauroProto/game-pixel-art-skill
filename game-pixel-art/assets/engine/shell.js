@@ -281,6 +281,7 @@ export function createGame({
   }
   const showUI = () => {
     const j = state === 'playing';
+    E.idle(!j);
     menu.hidden = state !== 'menu';
     overlay.hidden = !['paused', 'won', 'lost'].includes(state);
     hud.hidden = state === 'menu';

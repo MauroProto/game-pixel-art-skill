@@ -14,7 +14,7 @@ Import `createGame` from `./engine/shell.js` in a generated project. Define cons
 | `step` | Fixed simulation interval, default 1/120 s. Try 1/60 for large crowds. |
 | `init(J)` | Reset state on load and on every restart. Allocate persistent meshes once. |
 | `update(dt, J)` | Advance the rules at fixed intervals. |
-| `draw(dt, t, J)` | Draw once per frame, including menus and pauses. Keep game logic in `update`. |
+| `draw(dt, t, J)` | Draw once per frame, including menus and pauses, which run at about 30 fps. Keep game logic in `update`. |
 | `tests` | Expose [test hooks](testing.md). |
 
 `J` contains `E` (engine), `A` (audio), `I` (input), `time`, `state`, `setHUD(html)`, `win(title, text)`, `lose(title, text)`, `pause(bool)` and `restart()`. Supply trusted markup to the HUD. Page styles in `index.html` override the shell.
@@ -31,7 +31,7 @@ The shell calls `createEngine` in `renderer.js` with the canvas. For standalone 
 | `pixelsPerUnit` | 11.6 | Internal art pixels per world unit |
 | `yaw`, `pitch` | .62, .66 | Orthographic angle in radians |
 | `shadowArea`, `shadowSize` | 40, 1536 | Half-extent and resolution. Tighten the extent for sharper shadows. |
-| `quality` | `'auto'` | Other options are `'low'` and `'medium'`. |
+| `quality` | `'auto'` | Lowers resolution, local shadows and the key shadow map when frames are slow. Other options are `'low'` and `'medium'`. |
 | `maxLights`, `maxSpots`, `maxBits`, `maxMarks` | 28, 3, 900, 700 | Point lights, local shadow lights, particles and marks |
 | `water`, `worldRadius`, `volumeTop`, `shaftTop` | false, 0, 9, 14 | See [Effects](effects.md). |
 | `size` | Window | Optional function returning `[width, height]` |

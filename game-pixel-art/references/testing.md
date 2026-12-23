@@ -10,6 +10,12 @@ npm install --no-save three@0.170.0 esbuild @fontsource/jersey-15
 
 The preview server looks for Three.js in a nearby `node_modules` directory and otherwise uses the template CDN. With local Three.js, install the matching Fontsource packages for accurate typography. The examples use `@fontsource/jersey-25`, `@fontsource/silkscreen`, `@fontsource/vt323`, `@fontsource/jersey-10` and `@fontsource/jacquard-12`.
 
+## Browser use
+
+The scripts render with the GPU and switch to the CPU when none is available. CPU rendering uses at most half of the processor threads and takes longer. Use `--software` to skip a faulty graphics driver.
+
+Only one test or capture runs at a time. Others print a message and wait. Each browser session closes after 180 seconds. Raise `--timeout` for a slow computer after ruling out an endless loop. `test.py` opens two sessions in sequence, one for desktop and one for touch.
+
 ## Playtests
 
 ```bash
@@ -69,6 +75,7 @@ The default bundles the template's module graph and Three.js, embeds available L
 | Blue haze or milky whites | Lower shafts below .6 and start haze behind the playable plane. |
 | Missing light or circular shadow below a brazier | Set `noFocus: true` on the emitter, check placement and count nearby spotlights. |
 | Boxy smoke | Emit more, smaller particles. |
+| `Stopped after 180 seconds` | Look for a loop that never ends in `init`, `update` or a bot. |
 | Black screen | Apply a mood in every draw and read shader errors. Check WebGL 2 support. |
 | Washed-out yellow | Darken materials and try .8–.95 exposure. |
 | Colors merge | Contrast ambient and key light. Reserve one hue for the player. |

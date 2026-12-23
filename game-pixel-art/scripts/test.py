@@ -4,7 +4,7 @@ import asyncio
 import io
 import math
 from PIL import Image
-from _browser import GamePage, GameError
+from _browser import GamePage, GameError, add_options
 
 
 async def main():
@@ -13,7 +13,9 @@ async def main():
     parser.add_argument("--limit", type=int, default=400, help="simulation seconds per attempt")
     parser.add_argument("--no-loss", action="store_true", help="skip intentional loss for games without defeat")
     parser.add_argument("--offline", action="store_true", help="block and report external requests")
+    add_options(parser)
     args = parser.parse_args()
+    options = dict(offline=args.offline, software=args.software, timeout=args.timeout)
     failures, warnings = [], []
 
     def check(ok, message, critical=True):
@@ -21,7 +23,7 @@ async def main():
         if not ok:
             (failures if critical else warnings).append(message)
 
-    async with GamePage(args.html, (960, 540), offline=args.offline) as page:
+    async with GamePage(args.html, (960, 540), **options) as page:
         js = page.js
         if not page.ready:
             raise GameError("Startup failed. Check Three.js and WebGL 2.\n" + "\n".join(page.errors))
@@ -108,7 +110,7 @@ async def main():
             check(not page.external, f"External requests {len(page.external)}")
         check(not page.errors, "Desktop script and shader checks")
         errors = page.errors
-    async with GamePage(args.html, (390, 780), touch=True, live=False, offline=args.offline) as page:
+    async with GamePage(args.html, (390, 780), touch=True, **options) as page:
         if not page.ready:
             raise GameError("Touch startup failed. " + " ".join(page.errors))
         await page.pg.tap("#play", timeout=60000)
