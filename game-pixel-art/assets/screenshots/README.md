@@ -1,6 +1,8 @@
 # Visual reference
 
-Use these images after writing the brief. Inspect the technique and design your own setting.
+These images are optional references, best opened after writing the brief. They show a few things the engine can do, and your game can look different or go further.
+
+Useful things to notice are crisp pixels, readable silhouettes, colored shadows, textured surfaces, layered detail and background motion. Keep your own setting, palette, camera, composition, props and light. Several of these scenes share warm light against cool shadows. Treat that as one option among many.
 
 | Capture | What to study |
 |---|---|

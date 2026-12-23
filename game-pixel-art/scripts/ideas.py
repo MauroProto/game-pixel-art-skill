@@ -6,6 +6,7 @@ import unicodedata
 from pathlib import Path
 
 # Each optional tag after a slash requires explicit opt-in.
+# Leave out choices that would recreate an included example. Users can still request them with --fix.
 OPTIONS = {
     "genre": [
         "racing", "precision platformer", "squad strategy", "single-room puzzle", "stealth",
@@ -17,7 +18,7 @@ OPTIONS = {
     ],
     "setting": [
         "busy covered market", "rooftops with washing lines", "elevated highway", "restaurant kitchen",
-        "packed stadium", "marble quarry", "backstage at a theater", "1970s office", "airport",
+        "packed stadium", "marble quarry", "backstage at a theater", "1970s office",
         "construction site", "main post office", "wheat field", "greenhouse", "cardboard city",
         "salt flats", "fairground", "repair shop", "subway", "twenty-story library", "giant tabletop board",
         "space station", "schoolyard", "print shop", "neighborhood field", "museum after closing",
@@ -27,10 +28,10 @@ OPTIONS = {
     ],
     "hero": [
         "bicycle courier", "crane operator", "three firefighters", "retired boxer", "moving van",
-        "infantry battalion", "chef with six burners", "jewel thief", "referee", "clumsy magician",
+        "chef with six burners", "jewel thief", "referee", "clumsy magician",
         "five-piece band", "tired clown", "wrecking ball", "hand moving pieces", "overhead observer",
         "taxi", "two sisters who refuse to speak", "nearsighted guard", "bulldozer", "goalkeeper",
-        "skydiver", "cleaning robot", "pit crew", "mayor", "rusty knight", "skater", "dog/animal",
+        "skydiver", "cleaning robot", "pit crew", "rusty knight", "skater", "dog/animal",
         "flock/animal", "lone creature/animal",
     ],
     "verb": [

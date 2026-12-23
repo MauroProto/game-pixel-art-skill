@@ -19,7 +19,6 @@ Only one test or capture runs at a time. Others print a message and wait. Each b
 ## Playtests
 
 ```bash
-python scripts/test.py assets/examples/desert/index.html
 python scripts/test.py my-game/index.html --limit 400
 ```
 

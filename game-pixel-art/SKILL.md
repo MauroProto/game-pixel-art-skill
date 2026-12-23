@@ -39,7 +39,7 @@ Night, water, beams, glowing collectibles, animals and solitude are optional. Le
 
 ## Review and deliver
 
-Compare with the [screenshots](assets/screenshots/README.md) for finish. Repeat the similarity check in [Ideas](references/ideas.md) and rerun the playtests, including touch. Verify the final file separately.
+Review captures of your game against its brief and improve the weakest part. The [screenshots](assets/screenshots/README.md) are there if a reference helps. Repeat the similarity check in [Ideas](references/ideas.md) and rerun the playtests, including touch. Verify the final file separately.
 
 ```bash
 python scripts/bundle.py my-game/index.html game.html
@@ -59,15 +59,25 @@ Use `--light` on the bundle command for a readable build with remote Three.js an
 | Diagnose artifacts, capture frames and test packaging | [Testing](references/testing.md) |
 | Study prior work and attribution | [Sources](references/links.md) |
 
-## Examples by technique
+## Examples are optional references
 
-Start new games with the neutral template. Consult individual techniques after settling the concept. Each example separates `game.js` rules from `art.js` visuals.
+The four included games are samples of what the engine can do. They are neither a template nor the best possible result. Aim for whatever the brief needs, including looks, mechanics and levels of polish that none of them reach.
 
-| Example | Study |
+- Start from the neutral template and let the brief decide the genre, world, cast, camera, palette, light, rules and interface.
+- Consult an example when it helps with a specific question. Take the method or the idea, then adapt, combine or improve it for your scene.
+- Judge the result against its own brief. Ask what would make this game more striking, readable and fun, and make those changes before delivering.
+- If your game could pass for a new level of an example, change it. When the user asks for a theme or genre that an example already covers, keep the request and find a different rule, place and look.
+
+Read the source and the screenshots without running the examples. Test them only after changing the shared engine.
+
+| Question | Where to look |
 |---|---|
-| [Dust Cup](assets/examples/desert/) | Look-ahead camera, shared car physics, rival drivers, track terrain, minimap, floodlights and scattering |
-| [Reverse Shift](assets/examples/factory/) | Moving platforms, data-driven levels, articulated player, depth planes, furnaces and molten metal |
-| [Broken Pass](assets/examples/battle/) | Click and touch orders, morale, waves, projectiles, readable teams and fire shadows |
-| [Final Call](assets/examples/airport/) | Simultaneous turns, daylight, shadow-only roof geometry, polished floors and background crowds |
+| Look-ahead camera, vehicle physics shared with rivals | [desert/game.js](assets/examples/desert/game.js) |
+| Terrain, route and minimap from one curve | [desert/track.js](assets/examples/desert/track.js) |
+| Moving platforms and reversible machines | [factory/game.js](assets/examples/factory/game.js), [factory/level.js](assets/examples/factory/level.js) |
+| Articulated character, layered side view | [factory/art.js](assets/examples/factory/art.js) |
+| Click and touch orders, group behavior, projectiles | [battle/game.js](assets/examples/battle/game.js) |
+| Simultaneous turns and path search | [airport/game.js](assets/examples/airport/game.js) |
+| Daylight through openings, polished floors, background crowds | [airport/art.js](assets/examples/airport/art.js) |
 
 The shared [engine](assets/engine/) includes `shell.js`, `renderer.js`, `moods.js`, `modeling.js`, `animation.js`, `physics.js` and `audio.js`. Prefer reusing the renderer to preserve stable pixels, shadows and single outlines. Design original worlds, characters and brands.
